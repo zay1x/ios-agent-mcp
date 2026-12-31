@@ -59,6 +59,7 @@ jobs:
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
         shell: bash
         run: |
+          git for-each-ref --format='%(contents)' "refs/tags/$RELEASE_TAG" > dist/release-notes.md
           gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --title "iOS Agent MCP $RELEASE_TAG" --notes-from-tag \
+            --verify-tag --title "iOS Agent MCP $RELEASE_TAG" --notes-file dist/release-notes.md \
             dist/ios-agent-mcp-macos-arm64.tar.gz dist/SHA256SUMS
